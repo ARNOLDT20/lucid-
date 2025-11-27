@@ -1,0 +1,60 @@
+{
+  "name": "LUCID MD",
+  "description": "WhatsApp Bot using Baileys v5 - Made by T20_STARBOY",
+  "repository": "https://github.com/yourusername/lucid-md",
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "baileys",
+    "lucid",
+    "automation",
+    "nodejs"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "env": {
+    "SESSION_ID": {
+      "description": "Base64 encoded WhatsApp session from Baileys",
+      "required": true,
+      "value": ""
+    },
+    "BOT_NAME": {
+      "description": "Bot name to display",
+      "required": false,
+      "value": "LUCID MD"
+    },
+    "BOT_OWNER": {
+      "description": "Bot owner name",
+      "required": false,
+      "value": "T20_STARBOY"
+    },
+    "BOT_PREFIX": {
+      "description": "Command prefix (usually !)",
+      "required": false,
+      "value": "!"
+    },
+    "NODE_ENV": {
+      "description": "Node environment",
+      "required": false,
+      "value": "production"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "free"
+    }
+  },
+  "addons": [],
+  "scripts": {
+    "postbuild": "npm install"
+  },
+  "engines": {
+    "node": "18.x",
+    "npm": "9.x"
+  },
+  "stack": "heroku-22"
+}
